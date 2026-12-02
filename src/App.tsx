@@ -6,7 +6,7 @@ import { salon } from './config';
 
 const nav=[['/','Home'],['/about','About us'],['/services','Services'],['/treatments','Treatments'],['/gallery','Our gallery'],['/offers','Special offers'],['/contact','Contact us']];
 function BookingButton({children='Book an appointment',className='button',service}:{children?:React.ReactNode;className?:string;service?:string}) {
- return salon.bookingUrl ? <a className={className} href={salon.bookingUrl+(service?`${salon.bookingUrl.includes('?')?'&':'?'}service=${encodeURIComponent(service)}`:'')} target="_blank" rel="noopener noreferrer">{children}</a> : <Link className={className} to={`/book${service?`?service=${encodeURIComponent(service)}`:''}`}>{children}</Link>;
+ return salon.bookingUrl ? <a className={className} href={salon.bookingUrl} target="_blank" rel="noopener noreferrer">{children}</a> : <Link className={className} to={`/book${service?`?service=${encodeURIComponent(service)}`:''}`}>{children}</Link>;
 }
 function SectionTitle({eyebrow,title,description,center=false}:{eyebrow:string;title:React.ReactNode;description?:string;center?:boolean}){return <div className={`section-title ${center?'center':''}`}><p className="eyebrow">{eyebrow}</p><h2>{title}</h2>{description&&<p className="description">{description}</p>}</div>}
 function PageIntro({eyebrow,title,description}:{eyebrow:string;title:string;description:string}){return <section className="page-intro"><p className="eyebrow">{eyebrow}</p><h1>{title}</h1><p>{description}</p></section>}
