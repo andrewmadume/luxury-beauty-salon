@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://andrewmadume.github.io/luxury-beauty-salon/sitemap.xml
